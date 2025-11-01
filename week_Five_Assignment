@@ -1,0 +1,106 @@
+class Smartphone:
+    def __init__(self, brand, model, storage, battery_capacity):
+        self._brand = brand  # Encapsulation with underscore convention
+        self._model = model
+        self._storage = storage
+        self._battery_capacity = battery_capacity
+        self._battery_level = 100
+        self._is_on = False
+
+    # Getter methods (Encapsulation)
+    @property
+    def brand(self):
+        return self._brand
+
+    @property
+    def model(self):
+        return self._model
+
+    @property
+    def storage(self):
+        return self._storage
+
+    @property
+    def battery_level(self):
+        return self._battery_level
+
+    # Methods
+    def power_on(self):
+        if self._battery_level > 0:
+            self._is_on = True
+            print(f"📱 {self._brand} {self._model} is now ON!")
+        else:
+            print("🔋 Battery too low to power on!")
+
+    def power_off(self):
+        self._is_on = False
+        print(f"📱 {self._brand} {self._model} is now OFF!")
+
+    def make_call(self, number):
+        if self._is_on:
+            print(f"📞 Calling {number}...")
+            self._use_battery(5)
+        else:
+            print("Please power on the phone first!")
+
+    def install_app(self, app_name):
+        if self._is_on:
+            print(f"⬇️ Installing {app_name}...")
+            self._use_battery(10)
+            return True
+        return False
+
+    # Private method (encapsulation)
+    def _use_battery(self, amount):
+        self._battery_level = max(0, self._battery_level - amount)
+        print(f"Battery level: {self._battery_level}%")
+        
+        if self._battery_level == 0:
+            self.power_off()
+
+    def charge(self):
+        self._battery_level = 100
+        print("🔌 Phone fully charged!")
+
+    def get_info(self):
+        return f"{self._brand} {self._model} | Storage: {self._storage}GB | Battery: {self._battery_level}%"
+
+
+# Inheritance: GamingPhone extends Smartphone
+class GamingPhone(Smartphone):
+    def __init__(self, brand, model, storage, battery_capacity, graphics_card, cooling_system):
+        super().__init__(brand, model, storage, battery_capacity)
+        self._graphics_card = graphics_card
+        self._cooling_system = cooling_system
+        self._game_mode = False
+
+    # Polymorphism - overriding get_info method
+    def get_info(self):
+        base_info = super().get_info()
+        return f"{base_info} | Graphics: {self._graphics_card} | Cooling: {self._cooling_system}"
+
+    # Additional method specific to GamingPhone
+    def activate_game_mode(self):
+        self._game_mode = True
+        print("🎮 Game Mode Activated! Enhanced performance enabled.")
+
+    def play_game(self, game_name):
+        if self._is_on:
+            print(f"🎯 Playing {game_name} with {self._graphics_card} graphics!")
+            self._use_battery(15)  # Games use more battery
+        else:
+            print("Please power on the phone first!")
+
+    # Overriding install_app to handle game installations
+    def install_app(self, app_name):
+        result = super().install_app(app_name)
+        if result and 'game' in app_name.lower():
+            print(f"🎯 Game {app_name} installed! Consider activating Game Mode for better performance.")
+        return result
+
+
+# Testing the classes
+print("=== ACTIVITY 1: SMARTPHONE CLASS DEMO ===")
+
+# Create regular smartphone
+my_phone = Smart
